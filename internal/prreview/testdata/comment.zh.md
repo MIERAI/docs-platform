@@ -31,7 +31,9 @@ Retention is 7 days.
 retention: 14d
 ```
 
-- retention is 14d in cfg.yaml — contradicted
+- retention is configured in cfg.yaml — 成立
+- retention is 14d in cfg.yaml — 和代码矛盾
+- the default was chosen for compliance — 无法从代码确认
 
 </details>
 

@@ -150,6 +150,18 @@ func categoryLabel(l prtext.Lang, cat string) string {
 	return cat
 }
 
+// statusLabel is a fact's status as the comment shows it: the model's status codes in the
+// comment's language (an unknown code is shown as is).
+func statusLabel(l prtext.Lang, status string) string {
+	switch status {
+	case "confirmed":
+		return l.T("成立", "holds", "成立")
+	case "unverifiable_in_repo":
+		return l.T("无法从代码确认", "cannot be confirmed from the code", "コードから確認できない")
+	}
+	return categoryLabel(l, status)
+}
+
 // Markdown renders the comment ("" when the change introduces no problem and the run
 // finished), keeping the boxes people ticked in the previous version. At most MaxProblems
 // problems are shown; the rest are counted, with a link to the job summary.
@@ -238,7 +250,7 @@ func (r *Report) writeProblem(b *strings.Builder, p Problem, ticked map[string]b
 	}
 	for _, f := range p.Facts {
 		if f.Valid {
-			fmt.Fprintf(b, "- %s — %s\n", f.Fact, f.Status)
+			fmt.Fprintf(b, "- %s — %s\n", f.Fact, statusLabel(l, f.Status))
 		}
 	}
 	b.WriteString("\n</details>\n")

@@ -31,7 +31,9 @@ Code [`cfg.yaml:2`](https://github.com/o/demo/blob/abc123/cfg.yaml#L2)
 retention: 14d
 ```
 
-- retention is 14d in cfg.yaml — contradicted
+- retention is configured in cfg.yaml — holds
+- retention is 14d in cfg.yaml — contradicts the code
+- the default was chosen for compliance — cannot be confirmed from the code
 
 </details>
 
