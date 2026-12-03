@@ -27,7 +27,8 @@ jobs:
           fetch-depth: 0
           persist-credentials: false
           ref: ${{ github.event.pull_request.head.sha || github.sha }}
-      - uses: ./ci
+      - uses: MIERAI/docs-platform/ci@1cb9ba542a7cb50ad58ba1ee1b791462371b1e45 # demo/ja-ci
         with:
           task: ${{ github.event_name == 'pull_request' && 'pr' || 'main' }}
           claude-oauth-token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          language: ja
