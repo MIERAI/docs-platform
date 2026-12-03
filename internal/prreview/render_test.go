@@ -38,7 +38,13 @@ func golden(t *testing.T, name, got string) {
 
 // sample: three document problems and one source conflict, an incomplete run.
 func sample(l prtext.Lang) *Report {
-	fact := func(s string) []ledger.Fact { return []ledger.Fact{{Fact: s, Status: "contradicted", Valid: true}} }
+	fact := func(s string) []ledger.Fact {
+		return []ledger.Fact{
+			{Fact: "retention is configured in cfg.yaml", Status: "confirmed", Valid: true},
+			{Fact: s, Status: "contradicted", Valid: true},
+			{Fact: "the default was chosen for compliance", Status: "unverifiable_in_repo", Valid: true},
+		}
+	}
 	return &Report{
 		SchemaVersion: SchemaVersion, Repo: "demo", Head: "abc123", GitHub: "o/demo", Rechecked: 6,
 		Problems: []Problem{

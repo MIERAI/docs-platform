@@ -37,6 +37,9 @@ Design: docs/design.md §12; plan: docs/backlog.md.
   pr-review and factory-pr comments; the tick-box and signature markers are identical in every
   language, so read-back works across a language switch (a complete zh comment keeps its old
   signature).
+- The pr-review comment's evidence lists each fact's status in the comment's language
+  (`— outdated wording` / `— 表現が古い`, `— holds` / `— 成立`) instead of the model's status
+  code (`— outdated_wording`, `— confirmed`); only the rendering changes, not the signature.
 
 ### Changed
 - `make lint` and `make vuln` build golangci-lint v2.15.0 and govulncheck v1.9.0 from
